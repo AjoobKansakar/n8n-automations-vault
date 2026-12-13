@@ -2,16 +2,16 @@
   "id": "QjIT8boZq7YOsMM6",
   "name": "PROD 01 | Meta-Automations “Update Workflows into GitHub with Commit Messages”",
   "active": true,
-  "activeVersionId": "b06b5798-8b07-4ead-9d56-11c7ff755de0",
+  "activeVersionId": "609eae22-8fb4-4167-8144-b33b99b6be08",
   "createdAt": "2026-11-07T16:58:14.162Z",
-  "updatedAt": "2026-11-22T17:25:53.083Z",
+  "updatedAt": "2026-12-13T19:02:47.418Z",
   "isArchived": false,
-  "versionId": "b06b5798-8b07-4ead-9d56-11c7ff755de0",
+  "versionId": "609eae22-8fb4-4167-8144-b33b99b6be08",
   "triggerCount": 1,
   "nodes": [
     {
       "parameters": {
-        "jsCode": "return $input.all().map(item => {\n  const workflow = item.json;\n\n  // 1. Clean the workflow name (replace |, :, /, \\, ?, \", * with clean dashes)\n  const cleanName = workflow.name\n    .replace(/[|:\\\\\\/\\*\\?\"<>]/g, '-')\n    .replace(/[\\u201C\\u201D]/g, '') // remove curly quotes\n    .replace(/\\s+/g, ' ')          // remove multiple spaces\n    .trim();\n\n  // 2. Define the path inside your GitHub repo\n  const filePath = `${cleanName}/workflow.json`;\n\n  // 3. Convert the entire workflow into a formatted JSON string\n  const fileContent = JSON.stringify(workflow, null, 2);\n\n  // 4. Return clean data ready for GitHub\n  return {\n    json: {\n      workflow_id: workflow.id,\n      original_name: workflow.name,\n      clean_name: cleanName,\n      file_path: filePath,\n      file_content: fileContent,\n      updated_at: workflow.updatedAt\n    }\n  };\n});"
+        "jsCode": "return $input.all().map(item => {\n  const workflow = item.json;\n\n  // Helper to remove forbidden characters (| : \\ / * ? \" < >)\n  const sanitize = (str) => str\n    .replace(/[|:\\\\\\/\\*\\?\"<>]/g, '-')\n    .replace(/[\\u201C\\u201D]/g, '') // Removes Curly Qoutes\n    .replace(/\\s+/g, ' ') // Removes unnecessary spaces\n    .trim();\n\n  let filePath;\n  let cleanName;\n\n  // 1. If workflow uses \"//\" to define a Father Folder and Sub Folder:\n  if (workflow.name.includes('//')) {\n    const parts = workflow.name.split('//').map(p => sanitize(p));\n    const parentFolder = parts[0]; // Left of //\n    const subFolder = parts[1];    // Right of //\n    cleanName = subFolder;\n    filePath = `${parentFolder}/${subFolder}/workflow.json`;\n  } \n  // 2. Keeping Normal workflows stay at the root level\n  else {\n    cleanName = sanitize(workflow.name);\n    filePath = `${cleanName}/workflow.json`;\n  }\n\n  const fileContent = JSON.stringify(workflow, null, 2);\n\n  return {\n    json: {\n      workflow_id: workflow.id,\n      original_name: workflow.name,\n      clean_name: cleanName,\n      file_path: filePath,\n      file_content: fileContent,\n      updated_at: workflow.updatedAt\n    }\n  };\n});"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -237,8 +237,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        816,
-        -352
+        880,
+        -256
       ],
       "id": "c6a4b959-277e-48bc-9ca2-bc8c8a0ddd20",
       "name": "Sticky Note"
@@ -524,12 +524,12 @@
     }
   ],
   "activeVersion": {
-    "versionId": "b06b5798-8b07-4ead-9d56-11c7ff755de0",
+    "versionId": "609eae22-8fb4-4167-8144-b33b99b6be08",
     "workflowId": "QjIT8boZq7YOsMM6",
     "nodes": [
       {
         "parameters": {
-          "jsCode": "return $input.all().map(item => {\n  const workflow = item.json;\n\n  // 1. Clean the workflow name (replace |, :, /, \\, ?, \", * with clean dashes)\n  const cleanName = workflow.name\n    .replace(/[|:\\\\\\/\\*\\?\"<>]/g, '-')\n    .replace(/[\\u201C\\u201D]/g, '') // remove curly quotes\n    .replace(/\\s+/g, ' ')          // remove multiple spaces\n    .trim();\n\n  // 2. Define the path inside your GitHub repo\n  const filePath = `${cleanName}/workflow.json`;\n\n  // 3. Convert the entire workflow into a formatted JSON string\n  const fileContent = JSON.stringify(workflow, null, 2);\n\n  // 4. Return clean data ready for GitHub\n  return {\n    json: {\n      workflow_id: workflow.id,\n      original_name: workflow.name,\n      clean_name: cleanName,\n      file_path: filePath,\n      file_content: fileContent,\n      updated_at: workflow.updatedAt\n    }\n  };\n});"
+          "jsCode": "return $input.all().map(item => {\n  const workflow = item.json;\n\n  // Helper to remove forbidden characters (| : \\ / * ? \" < >)\n  const sanitize = (str) => str\n    .replace(/[|:\\\\\\/\\*\\?\"<>]/g, '-')\n    .replace(/[\\u201C\\u201D]/g, '') // Removes Curly Qoutes\n    .replace(/\\s+/g, ' ') // Removes unnecessary spaces\n    .trim();\n\n  let filePath;\n  let cleanName;\n\n  // 1. If workflow uses \"//\" to define a Father Folder and Sub Folder:\n  if (workflow.name.includes('//')) {\n    const parts = workflow.name.split('//').map(p => sanitize(p));\n    const parentFolder = parts[0]; // Left of //\n    const subFolder = parts[1];    // Right of //\n    cleanName = subFolder;\n    filePath = `${parentFolder}/${subFolder}/workflow.json`;\n  } \n  // 2. Keeping Normal workflows stay at the root level\n  else {\n    cleanName = sanitize(workflow.name);\n    filePath = `${cleanName}/workflow.json`;\n  }\n\n  const fileContent = JSON.stringify(workflow, null, 2);\n\n  return {\n    json: {\n      workflow_id: workflow.id,\n      original_name: workflow.name,\n      clean_name: cleanName,\n      file_path: filePath,\n      file_content: fileContent,\n      updated_at: workflow.updatedAt\n    }\n  };\n});"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -755,8 +755,8 @@
         "type": "n8n-nodes-base.stickyNote",
         "typeVersion": 1,
         "position": [
-          816,
-          -352
+          880,
+          -256
         ],
         "id": "c6a4b959-277e-48bc-9ca2-bc8c8a0ddd20",
         "name": "Sticky Note"
@@ -1010,10 +1010,10 @@
     },
     "nodeGroups": [],
     "authors": "Ajoob Kansakar",
-    "name": "Production v.1",
-    "description": "",
+    "name": "Version Update ",
+    "description": "updated the Code Node to seperate Parent and Sub-folders separation on GitHub ",
     "autosaved": true,
-    "createdAt": "2026-11-22T10:28:57.015Z",
-    "updatedAt": "2026-11-22T10:30:58.000Z"
+    "createdAt": "2026-12-13T19:02:34.475Z",
+    "updatedAt": "2026-12-13T19:03:41.000Z"
   }
 }
