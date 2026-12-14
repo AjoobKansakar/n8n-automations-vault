@@ -1,0 +1,32 @@
+{
+  "id": "HfdRFgwIf5iHO4cj",
+  "name": "Scenario 9 - AI Orders and Operations Engine // Scenario 9.1 - Sales Order Validation & Gatekeeper",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-14T18:31:30.340Z",
+  "updatedAt": "2026-12-14T18:32:13.336Z",
+  "isArchived": false,
+  "versionId": "a9655e87-fc73-4f72-88e4-8c7dad88e121",
+  "triggerCount": 0,
+  "nodes": [],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "HfdRFgwIf5iHO4cj",
+      "projectId": "027ZUDsoSefW2yaA",
+      "createdAt": "2026-12-14T18:31:30.343Z",
+      "updatedAt": "2026-12-14T18:31:30.343Z"
+    }
+  ],
+  "activeVersion": null
+}
