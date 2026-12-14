@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-14T18:59:55.710Z",
+  "updatedAt": "2026-12-14T19:12:40.784Z",
   "isArchived": false,
-  "versionId": "d4154e06-909e-425e-aef7-baf17e6dcfca",
+  "versionId": "b3ddd2e5-6458-4fbc-abb2-4d9ad8418b00",
   "triggerCount": 0,
   "nodes": [
     {
@@ -39,6 +39,47 @@
       ],
       "id": "5dc00a59-f784-40f3-8d19-61b2f690fa24",
       "name": "Check Duplicate PO numbers"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Approved Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Customer ID",
+              "lookupValue": "={{ $json.body.customer_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "4afdfa54-a54a-4cb4-9303-980138f9b201",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -47,6 +88,17 @@
         [
           {
             "node": "Check Duplicate PO numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate PO numbers": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
             "type": "main",
             "index": 0
           }
@@ -61,7 +113,9 @@
   },
   "staticData": null,
   "pinData": {},
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "tags": [],
   "shared": [
     {
