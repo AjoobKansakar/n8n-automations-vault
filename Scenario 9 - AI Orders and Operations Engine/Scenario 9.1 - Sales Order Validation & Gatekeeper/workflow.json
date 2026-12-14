@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-14T18:35:50.512Z",
+  "updatedAt": "2026-12-14T18:59:55.710Z",
   "isArchived": false,
-  "versionId": "400305d7-93db-44cc-aed3-221c555ccf6f",
+  "versionId": "d4154e06-909e-425e-aef7-baf17e6dcfca",
   "triggerCount": 0,
   "nodes": [
     {
@@ -24,9 +24,36 @@
       "id": "32eb4d18-0d5d-4225-8fcf-54c71170127d",
       "name": "Webhook - Receive Incoming Orders",
       "webhookId": "bedb293e-6236-472b-9eac-fd3309e988e0"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.body.po_number }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5dc00a59-f784-40f3-8d19-61b2f690fa24",
+      "name": "Check Duplicate PO numbers"
     }
   ],
-  "connections": {},
+  "connections": {
+    "Webhook - Receive Incoming Orders": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate PO numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
   "nodeGroups": [],
   "settings": {
     "executionOrder": "v1",
