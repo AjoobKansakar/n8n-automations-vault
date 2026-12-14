@@ -4,11 +4,28 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-14T18:32:13.336Z",
+  "updatedAt": "2026-12-14T18:35:50.512Z",
   "isArchived": false,
-  "versionId": "a9655e87-fc73-4f72-88e4-8c7dad88e121",
+  "versionId": "400305d7-93db-44cc-aed3-221c555ccf6f",
   "triggerCount": 0,
-  "nodes": [],
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "orders-desk/po-inbound",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "32eb4d18-0d5d-4225-8fcf-54c71170127d",
+      "name": "Webhook - Receive Incoming Orders",
+      "webhookId": "bedb293e-6236-472b-9eac-fd3309e988e0"
+    }
+  ],
   "connections": {},
   "nodeGroups": [],
   "settings": {
