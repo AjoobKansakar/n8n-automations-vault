@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-15T17:17:08.257Z",
+  "updatedAt": "2026-12-15T17:48:44.207Z",
   "isArchived": false,
-  "versionId": "a4398798-4b86-4387-a2d3-add8b88a6e24",
+  "versionId": "be8c9b73-6a45-44c0-81dd-41e3f101bdf0",
   "triggerCount": 0,
   "nodes": [
     {
@@ -114,6 +114,69 @@
       ],
       "id": "ca465675-05d5-46e6-bcc9-fcafe2dcab11",
       "name": "Is Customer Credit Approved?"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Items",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        -224
+      ],
+      "id": "d6dea9f3-37f6-4173-86c0-47a3e38140f3",
+      "name": "Unpack PO Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd79306d-8861-496c-a23e-9d25b1a2f900",
+              "name": "Items",
+              "value": "={{ $('Webhook - Receive Incoming Orders').item.json.body.items }}",
+              "type": "array"
+            },
+            {
+              "id": "dab6f27a-4a59-4d46-a428-68b1aee7b7f1",
+              "name": "PO_Numbers",
+              "value": "={{ $('Webhook - Receive Incoming Orders').item.json.body.po_number }}",
+              "type": "string"
+            },
+            {
+              "id": "e9593185-014c-4601-8d74-643d27314a54",
+              "name": "Due_Date",
+              "value": "={{ $('Webhook - Receive Incoming Orders').item.json.body.due_date }}",
+              "type": "string"
+            },
+            {
+              "id": "b1aebfae-4cf0-42ac-849e-a15fabf935d2",
+              "name": "Shipment_Method",
+              "value": "={{ $('Webhook - Receive Incoming Orders').item.json.body.ship_via }}",
+              "type": "string"
+            },
+            {
+              "id": "7fc62e6e-4637-4d34-b139-678b8b22e13d",
+              "name": "Shipping_Address",
+              "value": "={{ $('Webhook - Receive Incoming Orders').item.json.body.shipping_address }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -224
+      ],
+      "id": "1d48eb9f-e799-4917-8166-d6b85639cd04",
+      "name": "Attach PO data to the Customer Details"
     }
   ],
   "connections": {
@@ -144,6 +207,28 @@
         [
           {
             "node": "Is Customer Credit Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Customer Credit Approved?": {
+      "main": [
+        [
+          {
+            "node": "Attach PO data to the Customer Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach PO data to the Customer Details": {
+      "main": [
+        [
+          {
+            "node": "Unpack PO Items",
             "type": "main",
             "index": 0
           }
