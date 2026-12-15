@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-14T19:12:40.784Z",
+  "updatedAt": "2026-12-15T17:17:08.257Z",
   "isArchived": false,
-  "versionId": "b3ddd2e5-6458-4fbc-abb2-4d9ad8418b00",
+  "versionId": "a4398798-4b86-4387-a2d3-add8b88a6e24",
   "triggerCount": 0,
   "nodes": [
     {
@@ -34,7 +34,7 @@
       "type": "n8n-nodes-base.removeDuplicates",
       "typeVersion": 2,
       "position": [
-        224,
+        240,
         0
       ],
       "id": "5dc00a59-f784-40f3-8d19-61b2f690fa24",
@@ -80,6 +80,40 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "27cdb48a-1946-48ac-93f1-5c8d4a706f9c",
+              "leftValue": "={{ $json['Credit Hold Status'] }}",
+              "rightValue": "Active",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "ca465675-05d5-46e6-bcc9-fcafe2dcab11",
+      "name": "Is Customer Credit Approved?"
     }
   ],
   "connections": {
@@ -99,6 +133,17 @@
         [
           {
             "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Is Customer Credit Approved?",
             "type": "main",
             "index": 0
           }
