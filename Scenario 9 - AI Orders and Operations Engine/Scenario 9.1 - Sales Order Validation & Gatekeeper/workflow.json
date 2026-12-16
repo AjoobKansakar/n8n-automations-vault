@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-16T18:25:36.184Z",
+  "updatedAt": "2026-12-16T18:58:09.870Z",
   "isArchived": false,
-  "versionId": "0f996ad2-88d8-457d-9d8f-bcbbbe3d27e5",
+  "versionId": "95a7b0ed-793e-40f2-ae62-e918dc16ee6b",
   "triggerCount": 0,
   "nodes": [
     {
@@ -124,8 +124,8 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        1152,
-        -64
+        1168,
+        -400
       ],
       "id": "d6dea9f3-37f6-4173-86c0-47a3e38140f3",
       "name": "Unpack PO Items"
@@ -199,8 +199,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1200,
-        -432
+        1168,
+        -48
       ],
       "id": "795eb6e6-1338-4746-a67d-1983798031cc",
       "name": "Fetch Approved Product Catalog",
@@ -210,6 +210,29 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "Items.item_code",
+              "field2": "Item Code"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1440,
+        -224
+      ],
+      "id": "508e5f6f-ba3c-4694-9eb8-cfc1af879c8e",
+      "name": "Merge"
     }
   ],
   "connections": {
@@ -269,6 +292,28 @@
             "node": "Fetch Approved Product Catalog",
             "type": "main",
             "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpack PO Items": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Approved Product Catalog": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
           }
         ]
       ]
