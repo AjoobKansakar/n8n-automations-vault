@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-15T18:55:07.322Z",
+  "updatedAt": "2026-12-16T18:25:36.184Z",
   "isArchived": false,
-  "versionId": "cd1caf84-580b-4a9d-9edc-17e30de13663",
+  "versionId": "0f996ad2-88d8-457d-9d8f-bcbbbe3d27e5",
   "triggerCount": 0,
   "nodes": [
     {
@@ -177,6 +177,39 @@
       ],
       "id": "1d48eb9f-e799-4917-8166-d6b85639cd04",
       "name": "Attach PO data to the Customer Details"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 300029778,
+          "mode": "list",
+          "cachedResultName": "Approved Catalog",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=300029778"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        -432
+      ],
+      "id": "795eb6e6-1338-4746-a67d-1983798031cc",
+      "name": "Fetch Approved Product Catalog",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -229,6 +262,11 @@
         [
           {
             "node": "Unpack PO Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Approved Product Catalog",
             "type": "main",
             "index": 0
           }
