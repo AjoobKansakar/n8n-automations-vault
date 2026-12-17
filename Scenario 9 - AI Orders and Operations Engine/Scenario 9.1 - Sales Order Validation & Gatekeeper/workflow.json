@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-17T19:33:13.546Z",
+  "updatedAt": "2026-12-17T20:07:25.199Z",
   "isArchived": false,
-  "versionId": "c5d39e6a-a857-4786-9c00-c3d88627cd19",
+  "versionId": "86abe80b-5574-492d-873f-4dbb7266fe75",
   "triggerCount": 0,
   "nodes": [
     {
@@ -358,6 +358,19 @@
       ],
       "id": "6fd26d57-fc5b-4550-aa31-48daedb4a25c",
       "name": "Calculate Line Totals & Format Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(item => item.json);\nconst firstItem = items[0];\n\nlet grandTotal = 0;\nlet totalUnits = 0;\n\n// Looping through items using your exact field names\nconst lineItems = items.map(item => {\n  const lineTotal = Number(item.Line_Total) || 0;\n  const qty = Number(item.Quantity) || 0;\n\n  grandTotal += lineTotal;\n  totalUnits += qty;\n\n  return {\n    item_code: item.Item_code,\n    description: item.Description,\n    pack_size: item.Pack_size,\n    quantity: qty,\n    unit_price: qty > 0 ? (lineTotal / qty) : 0,\n    line_total: lineTotal\n  };\n});\n\n// unique Sales Order Number\nconst soNumber = \"SO-\" + Math.floor(1000 + Math.random() * 9000);\n\n// official Sales Order entity record\nreturn {\n  json: {\n    so_number: soNumber,\n    po_number: firstItem.PO_number,\n    customer_id: firstItem.Customer_id,\n    customer_name: firstItem.Customer_name,\n    due_date: firstItem.Due_Date,\n    ship_via: firstItem.Shipment_Method,\n    shipping_address: firstItem.Shipment_Address,\n    total_units: totalUnits,\n    grand_total: grandTotal,\n    order_status: \"Approved - Ready for Production\",\n    approved_at: $now.toISO(),\n    items: lineItems\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        -320
+      ],
+      "id": "b5f5f0b8-564d-4c47-a091-edf03575b7be",
+      "name": "Assemble Sales Order"
     }
   ],
   "connections": {
@@ -459,6 +472,17 @@
         [
           {
             "node": "Calculate Line Totals & Format Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Line Totals & Format Items": {
+      "main": [
+        [
+          {
+            "node": "Assemble Sales Order",
             "type": "main",
             "index": 0
           }
