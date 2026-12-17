@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-16T18:58:09.870Z",
+  "updatedAt": "2026-12-17T19:12:31.269Z",
   "isArchived": false,
-  "versionId": "95a7b0ed-793e-40f2-ae62-e918dc16ee6b",
+  "versionId": "0920800a-172e-491a-bd98-8b37330ab7b7",
   "triggerCount": 0,
   "nodes": [
     {
@@ -233,6 +233,48 @@
       ],
       "id": "508e5f6f-ba3c-4694-9eb8-cfc1af879c8e",
       "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "93e6a013-3939-402b-ac54-cbb0abf94e5d",
+              "leftValue": "={{ $json.Items.unit_price }}",
+              "rightValue": "={{ $('Fetch Approved Product Catalog').item.json['Approved Price'] }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "6457f122-775b-4b0f-98cd-61f298fbf46c",
+              "leftValue": "={{ $json.Items.pack_size }}",
+              "rightValue": "={{ $('Fetch Approved Product Catalog').item.json['Pack Size'] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1664,
+        -224
+      ],
+      "id": "70741ed1-3a2e-4f76-a2fb-374495292b77",
+      "name": "Are Price & Packaging Approved???"
     }
   ],
   "connections": {
@@ -314,6 +356,17 @@
             "node": "Merge",
             "type": "main",
             "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Are Price & Packaging Approved???",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
