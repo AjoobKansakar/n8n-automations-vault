@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-17T19:12:31.269Z",
+  "updatedAt": "2026-12-17T19:33:13.546Z",
   "isArchived": false,
-  "versionId": "0920800a-172e-491a-bd98-8b37330ab7b7",
+  "versionId": "c5d39e6a-a857-4786-9c00-c3d88627cd19",
   "triggerCount": 0,
   "nodes": [
     {
@@ -275,6 +275,89 @@
       ],
       "id": "70741ed1-3a2e-4f76-a2fb-374495292b77",
       "name": "Are Price & Packaging Approved???"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c5b25453-970b-48e0-a903-8d30459109eb",
+              "name": "PO_number",
+              "value": "={{ $json.PO_Numbers }}",
+              "type": "string"
+            },
+            {
+              "id": "b78dc743-e084-46c0-b1b6-f65c2c218d4c",
+              "name": "Customer_id",
+              "value": "={{ $json['Customer ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "81608809-0699-49b7-822f-ebf4ee848710",
+              "name": "Customer_name",
+              "value": "={{ $json['Customer Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d144a09c-5932-4df5-a357-4cbda3d64af5",
+              "name": "Item_code",
+              "value": "={{ $json.Items.item_code }}",
+              "type": "string"
+            },
+            {
+              "id": "ca8ae6e2-f218-4399-9af5-5f1fd3e66592",
+              "name": "Description ",
+              "value": "={{ $json.Description }}",
+              "type": "string"
+            },
+            {
+              "id": "38fd1e74-c71a-4818-9694-a7afe0ad8e19",
+              "name": "Pack_size",
+              "value": "={{ $json['Pack Size'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8bf432de-b35e-4278-91d5-98f36b253693",
+              "name": "Quantity",
+              "value": "={{ $json.Items.quantity }}",
+              "type": "number"
+            },
+            {
+              "id": "79bbc739-fce0-4514-bbbf-21bc704c3344",
+              "name": "Line_Total",
+              "value": "={{ $json.Items.quantity * $json['Approved Price'] }}",
+              "type": "number"
+            },
+            {
+              "id": "68a49a7c-a161-4d3b-a08c-7e5c821329fd",
+              "name": "Due_date",
+              "value": "={{ $json.Due_Date }}",
+              "type": "string"
+            },
+            {
+              "id": "de5e41ee-abd4-4c85-a284-f24184a62f05",
+              "name": "Shipment_Method",
+              "value": "={{ $json.Shipment_Method }}",
+              "type": "string"
+            },
+            {
+              "id": "79acdeb2-bf76-4d34-9515-fd1a302a1607",
+              "name": "Shipment_Address",
+              "value": "={{ $json.Shipping_Address }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1936,
+        -320
+      ],
+      "id": "6fd26d57-fc5b-4550-aa31-48daedb4a25c",
+      "name": "Calculate Line Totals & Format Items"
     }
   ],
   "connections": {
@@ -365,6 +448,17 @@
         [
           {
             "node": "Are Price & Packaging Approved???",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Are Price & Packaging Approved???": {
+      "main": [
+        [
+          {
+            "node": "Calculate Line Totals & Format Items",
             "type": "main",
             "index": 0
           }
