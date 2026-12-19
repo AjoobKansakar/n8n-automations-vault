@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-19T16:50:13.211Z",
+  "updatedAt": "2026-12-19T16:52:07.723Z",
   "isArchived": false,
-  "versionId": "724487dd-c69d-4550-83a3-80a9512147c6",
+  "versionId": "9bb2ca66-79c1-4288-9bcf-039c56874428",
   "triggerCount": 0,
   "nodes": [
     {
@@ -371,6 +371,160 @@
       ],
       "id": "b5f5f0b8-564d-4c47-a091-edf03575b7be",
       "name": "Assemble Sales Order"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 974113035,
+          "mode": "list",
+          "cachedResultName": "Sales Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=974113035"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "SO Number": "={{ $json['SO Number'] }}",
+            "Customer ID": "={{ $json['Customer ID'] }}",
+            "PO Number": "={{ $json['PO Number'] }}",
+            "Customer Name": "={{ $json['Customer Name'] }}",
+            "Ship Via": "={{ $json['Ship Via'] }}",
+            "Total Units": "={{ $json['Total Units'] }}",
+            "Grand Total": "={{ $json['Grand Total'] }}",
+            "Order Status": "={{ $json['Order Status'] }}",
+            "Approved At": "={{ $json['Approved At'] }}",
+            "Items": "={{ $json['Items Summary'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "SO Number",
+              "displayName": "SO Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "PO Number",
+              "displayName": "PO Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer ID",
+              "displayName": "Customer ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ship Via",
+              "displayName": "Ship Via",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Units",
+              "displayName": "Total Units",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Grand Total",
+              "displayName": "Grand Total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order Status",
+              "displayName": "Order Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved At",
+              "displayName": "Approved At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Items",
+              "displayName": "Items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2432,
+        -320
+      ],
+      "id": "1b9d6536-cf72-4251-b1d0-97c64b9e4eec",
+      "name": "Store Approved Sales Orders to ERP Database",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -491,7 +645,13 @@
     },
     "Assemble Sales Order": {
       "main": [
-        []
+        [
+          {
+            "node": "Store Approved Sales Orders to ERP Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
