@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-19T16:52:07.723Z",
+  "updatedAt": "2026-12-19T17:39:34.504Z",
   "isArchived": false,
-  "versionId": "9bb2ca66-79c1-4288-9bcf-039c56874428",
+  "versionId": "f9a58076-795d-4ed9-81de-29efb1edde28",
   "triggerCount": 0,
   "nodes": [
     {
@@ -525,6 +525,35 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CU0GECMUK",
+          "mode": "id"
+        },
+        "text": "=📋 *NEW SALES ORDER APPROVED & ENTERED (SO GENERATED)*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• *SO Number:* `{{ $json['SO Number'] }}`\n• *Customer PO:* `{{ $json['PO Number'] }}`\n• *Customer:* *{{ $json['Customer Name'] }}* (ID: `{{ $json['Customer ID'] }}`)\n• *Shipment:* *{{ $json['Ship Via'] }}*\n• *Total Units:* {{ $json['Total Units'] }} packs\n• *Order Value:* ${{ $json['Grand Total'] }}\n• *Status:* 🟢 {{ $json['Order Status'] }}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📦 *Ordered Items Summary:*\n{{ $json.Items }}\n\n🔗 *ERP Database:* Verified and saved to Master `Sales Orders` sheet.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2656,
+        -320
+      ],
+      "id": "e32f0778-9e83-49a6-b2d7-c7dae7f40fde",
+      "name": "Notify Order Desk of Approved SOs",
+      "webhookId": "a59fe167-d563-438c-882f-e2c5b674623c",
+      "credentials": {
+        "slackApi": {
+          "id": "gCQTuRSD4FwFEonL",
+          "name": "Slack account"
+        }
+      }
     }
   ],
   "connections": {
@@ -648,6 +677,17 @@
         [
           {
             "node": "Store Approved Sales Orders to ERP Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Approved Sales Orders to ERP Database": {
+      "main": [
+        [
+          {
+            "node": "Notify Order Desk of Approved SOs",
             "type": "main",
             "index": 0
           }
