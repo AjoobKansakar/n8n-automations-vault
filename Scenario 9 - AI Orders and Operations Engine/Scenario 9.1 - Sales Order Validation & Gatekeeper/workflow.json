@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-19T17:39:34.504Z",
+  "updatedAt": "2026-12-20T18:07:33.004Z",
   "isArchived": false,
-  "versionId": "f9a58076-795d-4ed9-81de-29efb1edde28",
+  "versionId": "73aba0a3-3b03-4b43-832b-dc8d7b2fa7c0",
   "triggerCount": 0,
   "nodes": [
     {
@@ -124,8 +124,8 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        1168,
-        -400
+        1200,
+        -512
       ],
       "id": "d6dea9f3-37f6-4173-86c0-47a3e38140f3",
       "name": "Unpack PO Items"
@@ -172,8 +172,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        896,
-        -224
+        928,
+        -336
       ],
       "id": "1d48eb9f-e799-4917-8166-d6b85639cd04",
       "name": "Attach PO data to the Customer Details"
@@ -199,8 +199,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1168,
-        -48
+        1200,
+        -160
       ],
       "id": "795eb6e6-1338-4746-a67d-1983798031cc",
       "name": "Fetch Approved Product Catalog",
@@ -228,8 +228,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        1440,
-        -224
+        1472,
+        -336
       ],
       "id": "508e5f6f-ba3c-4694-9eb8-cfc1af879c8e",
       "name": "Merge"
@@ -270,8 +270,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1664,
-        -224
+        1696,
+        -336
       ],
       "id": "70741ed1-3a2e-4f76-a2fb-374495292b77",
       "name": "Are Price & Packaging Approved???"
@@ -353,8 +353,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1936,
-        -320
+        1968,
+        -432
       ],
       "id": "6fd26d57-fc5b-4550-aa31-48daedb4a25c",
       "name": "Calculate Line Totals & Format Items"
@@ -366,8 +366,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2160,
-        -320
+        2192,
+        -432
       ],
       "id": "b5f5f0b8-564d-4c47-a091-edf03575b7be",
       "name": "Assemble Sales Order"
@@ -514,8 +514,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        2432,
-        -320
+        2464,
+        -432
       ],
       "id": "1b9d6536-cf72-4251-b1d0-97c64b9e4eec",
       "name": "Store Approved Sales Orders to ERP Database",
@@ -542,12 +542,41 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.7,
       "position": [
-        2656,
-        -320
+        2688,
+        -432
       ],
       "id": "e32f0778-9e83-49a6-b2d7-c7dae7f40fde",
       "name": "Notify Order Desk of Approved SOs",
       "webhookId": "a59fe167-d563-438c-882f-e2c5b674623c",
+      "credentials": {
+        "slackApi": {
+          "id": "gCQTuRSD4FwFEonL",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CTW2PKWF9",
+          "mode": "id"
+        },
+        "text": "=🚨 *URGENT: ORDER BLOCKED — CREDIT HOLD CLEARANCE REQUIRED*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• *Customer:* *{{ $json['Customer Name'] }}* (ID: `{{ $json['Customer ID'] }}`)\n• *Credit Status:* 🔴 *{{ $json['Credit Hold Status'] }}*\n• *Payment Terms on Record:* {{ $json['Payment Terms'] }}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n⚠️ *Action Required:* \nThis order cannot proceed to production as the Customer's Credit is on hold as they have not made the previous payments. Accounting or Finance authorization is required to clear this customer's credit hold.\n\ncc: Orders Desk / Finance Team",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        960,
+        128
+      ],
+      "id": "17aba49e-a790-45d1-8d4d-ccfe1f03bdb3",
+      "name": "Customers Credit Hold to Finance",
+      "webhookId": "39426c4c-adf7-4cbd-b796-d15ed6445766",
       "credentials": {
         "slackApi": {
           "id": "gCQTuRSD4FwFEonL",
@@ -595,6 +624,13 @@
         [
           {
             "node": "Attach PO data to the Customer Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Customers Credit Hold to Finance",
             "type": "main",
             "index": 0
           }
