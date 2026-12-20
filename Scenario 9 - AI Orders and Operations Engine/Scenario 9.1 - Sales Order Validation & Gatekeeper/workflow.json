@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-20T18:07:33.004Z",
+  "updatedAt": "2026-12-20T19:41:57.912Z",
   "isArchived": false,
-  "versionId": "73aba0a3-3b03-4b43-832b-dc8d7b2fa7c0",
+  "versionId": "2e26e8f4-a1eb-4868-bfc0-fada8f264ed0",
   "triggerCount": 0,
   "nodes": [
     {
@@ -583,6 +583,35 @@
           "name": "Slack account"
         }
       }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CTWBFCEGP",
+          "mode": "id"
+        },
+        "text": "=⚠️ *ORDER DETAILS MISMATCHED: PRICE OR PACKAGING MISMATCH*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• *Customer PO:* `{{ $json.PO_Numbers }}`\n• *Customer:* *{{ $json['Customer Name'] }}* (ID: `{{ $json['Customer ID'] }}`)\n• *Item:* {{ $json.Description }}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🔍 *Audit Comparison:*\n• *PO Requested Price:* ${{ $json.Items.unit_price }}  ➔  *Catalog Approved Price:* ${{ $json['Approved Price'] }}\n• *PO Pack Size:* {{ $json.Items.pack_size }}  ➔  *Catalog Standard Pack:* {{ $json['Pack Size'] }}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🛑 *Resolution Required:*\nOrder entered is non-compliant with approved contract terms. Do not force a match. Please contact customer for PO amendment.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1968,
+        -192
+      ],
+      "id": "7bd39351-7b7e-49bd-b0a2-ed2127aaa1b3",
+      "name": "Alert Order Desk if Price or Packaging Detais mismatch",
+      "webhookId": "810c35d9-53c3-49dc-a124-ad9e18b52d6d",
+      "credentials": {
+        "slackApi": {
+          "id": "gCQTuRSD4FwFEonL",
+          "name": "Slack account"
+        }
+      }
     }
   ],
   "connections": {
@@ -691,6 +720,13 @@
         [
           {
             "node": "Calculate Line Totals & Format Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Order Desk if Price or Packaging Detais mismatch",
             "type": "main",
             "index": 0
           }
