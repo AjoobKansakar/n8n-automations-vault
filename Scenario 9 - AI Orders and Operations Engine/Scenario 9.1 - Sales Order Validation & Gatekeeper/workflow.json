@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-14T18:31:30.340Z",
-  "updatedAt": "2026-12-20T19:41:57.912Z",
+  "updatedAt": "2026-12-21T18:14:45.138Z",
   "isArchived": false,
-  "versionId": "2e26e8f4-a1eb-4868-bfc0-fada8f264ed0",
+  "versionId": "2ce9a895-5cf9-4001-ae7f-67dc76d6b702",
   "triggerCount": 0,
   "nodes": [
     {
@@ -18,7 +18,7 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        0,
+        -240,
         0
       ],
       "id": "32eb4d18-0d5d-4225-8fcf-54c71170127d",
@@ -34,7 +34,7 @@
       "type": "n8n-nodes-base.removeDuplicates",
       "typeVersion": 2,
       "position": [
-        240,
+        96,
         0
       ],
       "id": "5dc00a59-f784-40f3-8d19-61b2f690fa24",
@@ -69,7 +69,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        448,
+        384,
         0
       ],
       "id": "4afdfa54-a54a-4cb4-9303-980138f9b201",
@@ -366,7 +366,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2192,
+        2272,
         -432
       ],
       "id": "b5f5f0b8-564d-4c47-a091-edf03575b7be",
@@ -514,7 +514,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        2464,
+        2576,
         -432
       ],
       "id": "1b9d6536-cf72-4251-b1d0-97c64b9e4eec",
@@ -542,7 +542,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.7,
       "position": [
-        2688,
+        2880,
         -432
       ],
       "id": "e32f0778-9e83-49a6-b2d7-c7dae7f40fde",
@@ -571,8 +571,8 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.7,
       "position": [
-        960,
-        128
+        1008,
+        208
       ],
       "id": "17aba49e-a790-45d1-8d4d-ccfe1f03bdb3",
       "name": "Customers Credit Hold to Finance",
@@ -612,6 +612,240 @@
           "name": "Slack account"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## Receive incoming orders\n\n- Catches the customer's PO Payload in real time when sent from Order Desk (Postman)",
+        "height": 112,
+        "width": 272,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -128
+      ],
+      "id": "df9e584a-ee93-4761-b13d-ed6041e3d5a2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Uses historical memory to block duplicate PO submissions, preventing double-billing and duplicate work.",
+        "height": 80,
+        "width": 320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "id": "da3a95e1-87b6-4c16-b737-59d9c1ce73cf",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Searches the Approved Customers sheet to verify the company and retrieve their official credit status (Active vs ON_HOLD).",
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -176
+      ],
+      "id": "8e797573-5ccd-4867-8da8-06d530b523bc",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Checks if Credit is Active\n- TRUE: Passes line-item audit\n- FALSE: Blocks and Flags the Order due to no payment (ON_HOLD)",
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        592,
+        160
+      ],
+      "id": "f187ec95-938d-4686-93ba-133e08d881a7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Sends an immediate alert to Finance/Orders Desk in Slack with customer details, halting processing until debt is cleared.",
+        "height": 128,
+        "width": 320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        192
+      ],
+      "id": "1cff1ad5-3170-41bd-af72-cae0e5ccf031",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Combines customer credit info with the original PO details (items array, shipping address, due date) onto a single item before unpacking.",
+        "height": 112,
+        "width": 304,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -480
+      ],
+      "id": "75814b9d-da7b-413c-86b5-e656bcfc3568",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "Splits the nested Items list into individual line items so each product can be evaluated independently.",
+        "height": 112,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        -640
+      ],
+      "id": "f68b279d-f448-4b63-b65d-9cc4ed76b564",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "Reads the master catalog sheet (Approved Prices, Descriptions, Packaging Sizes).",
+        "height": 80,
+        "width": 272,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        16
+      ],
+      "id": "29368a13-4af9-4fb3-a8c5-0220957a06b9",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "Joins the customer's requested items with the master catalog by item_code (VLOOKUP) to place requested prices side-by-side with approved prices.",
+        "height": 176,
+        "width": 208,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -544
+      ],
+      "id": "b159dec8-464f-4452-9b18-5eb13a2a91a4",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "Compares PO Price == Catalog Price AND PO Pack Size == Catalog Pack Size.\n• True: Line items are verified and compliant.\n• False: Routes unapproved discounts or wrong pack sizes to Slack.",
+        "height": 208,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        -160
+      ],
+      "id": "c4b9e5d0-995b-41be-b46d-ec77d8aac6ec",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "Warns Orders Desk in Slack of price mismatches (e.g. requested $110 vs approved $120) so staff can request a PO amendment.",
+        "height": 112,
+        "width": 288,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        -176
+      ],
+      "id": "3c4ae1a2-e7f5-4a65-8d1f-9bb8cf12040b",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "Computes Quantity × Approved Price = Line Total for each approved item and strips out dirty headers.",
+        "height": 112,
+        "width": 256,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1808,
+        -560
+      ],
+      "id": "eba18fda-93c3-4fa4-98df-15e2a4caa393",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "## JavaScript Code\nSums the grand total, totals units, generates an official SO-xxxx number, and bundles the items into an approved manifest.",
+        "height": 144,
+        "width": 288,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        -592
+      ],
+      "id": "f63aca09-a253-4c8b-866e-912a35881f73",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "Records the finalized Sales Order into the Sales Orders sheets so other departments can access it.",
+        "height": 80,
+        "width": 288,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2496,
+        -256
+      ],
+      "id": "d3b35ffa-66c5-4768-900b-efb17e4c0d56",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "Posts the complete approved Sales Order summary into Slack to inform the team that production can begin.",
+        "height": 112,
+        "width": 272,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        -560
+      ],
+      "id": "676194cc-d42b-467d-b86b-9157a7d24919",
+      "name": "Sticky Note14"
     }
   ],
   "connections": {
