@@ -1,0 +1,44 @@
+{
+  "id": "4zioHI4eghCMvOQD",
+  "name": "Scenario 9 - AI Orders and Operations Engine // Scenario 9.2 - Production BOM & Shortage Engine",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-21T18:59:19.100Z",
+  "updatedAt": "2026-12-21T19:04:36.212Z",
+  "isArchived": false,
+  "versionId": "38c2289c-a6dc-42cf-b55a-4bbc6fc5c6ea",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0ac8f833-785a-42cb-94f6-b503341430de",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "4zioHI4eghCMvOQD",
+      "projectId": "027ZUDsoSefW2yaA",
+      "createdAt": "2026-12-21T18:59:19.103Z",
+      "updatedAt": "2026-12-21T18:59:19.103Z"
+    }
+  ],
+  "activeVersion": null
+}
