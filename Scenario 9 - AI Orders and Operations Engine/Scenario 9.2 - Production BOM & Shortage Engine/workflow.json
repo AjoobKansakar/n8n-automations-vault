@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-22T17:45:40.701Z",
+  "updatedAt": "2026-12-22T18:25:22.267Z",
   "isArchived": false,
-  "versionId": "c9c2adec-03a6-4731-bcad-206763763995",
+  "versionId": "cc4c1736-b0fb-4287-b2db-363f58c0151c",
   "triggerCount": 0,
   "nodes": [
     {
@@ -60,6 +60,19 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst products = [];\nconst itemsText = row.Items || row['Items Summary'] || row.items || '';\n\nif (typeof itemsText === 'string') {\n  const matches = itemsText.matchAll(/(\\d+)x\\s+([A-Z0-9_-]+)/g);\n  for (const m of matches) {\n    products.push({\n      item_code: m[2],\n      quantity: Number(m[1])\n    });\n  }\n}\n\n// Output each finished good as an individual line\nreturn products.map(p => ({\n  json: {\n    so_number: row['SO Number'],\n    customer_name: row['Customer Name'],\n    due_date: row['Due Date'],\n    finished_item_code: p.item_code,\n    order_quantity: p.quantity\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        0
+      ],
+      "id": "44febe06-a8a2-4c9a-805a-7f0b5f1d46fa",
+      "name": "Parse Ordered Finished Goods"
     }
   ],
   "connections": {
@@ -68,6 +81,17 @@
         [
           {
             "node": "Fetch Approved Order Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Approved Order Sales": {
+      "main": [
+        [
+          {
+            "node": "Parse Ordered Finished Goods",
             "type": "main",
             "index": 0
           }
