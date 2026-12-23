@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-22T18:25:22.267Z",
+  "updatedAt": "2026-12-23T11:23:09.162Z",
   "isArchived": false,
-  "versionId": "cc4c1736-b0fb-4287-b2db-363f58c0151c",
+  "versionId": "6fae6de8-7151-45aa-af31-51dd4b3032b0",
   "triggerCount": 0,
   "nodes": [
     {
@@ -14,7 +14,7 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
+        16,
         0
       ],
       "id": "0ac8f833-785a-42cb-94f6-b503341430de",
@@ -73,6 +73,39 @@
       ],
       "id": "44febe06-a8a2-4c9a-805a-7f0b5f1d46fa",
       "name": "Parse Ordered Finished Goods"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1290956709,
+          "mode": "list",
+          "cachedResultName": "Master BOM Recipes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=1290956709"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        0
+      ],
+      "id": "35378a3b-044d-428b-893c-6cb2a4977d95",
+      "name": "Fetch Mater BOM Recipes",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -92,6 +125,17 @@
         [
           {
             "node": "Parse Ordered Finished Goods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Ordered Finished Goods": {
+      "main": [
+        [
+          {
+            "node": "Fetch Mater BOM Recipes",
             "type": "main",
             "index": 0
           }
