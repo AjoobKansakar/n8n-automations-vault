@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-23T11:23:09.162Z",
+  "updatedAt": "2026-12-23T11:34:00.934Z",
   "isArchived": false,
-  "versionId": "6fae6de8-7151-45aa-af31-51dd4b3032b0",
+  "versionId": "4ea87d68-66ba-47cd-9acb-2fefb1a61ef8",
   "triggerCount": 0,
   "nodes": [
     {
@@ -100,12 +100,14 @@
       ],
       "id": "35378a3b-044d-428b-893c-6cb2a4977d95",
       "name": "Fetch Mater BOM Recipes",
+      "executeOnce": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "PPSvBi1ORKV0OQDn",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "notes": "Master BOM Recipe sheet is a static recipe book, so it only needs to be executed once to FETCH all the Recipe Data"
     }
   ],
   "connections": {
