@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-24T18:00:58.050Z",
+  "updatedAt": "2026-12-24T19:24:44.237Z",
   "isArchived": false,
-  "versionId": "746c4ef1-5e12-45ad-b518-f97df5084e30",
+  "versionId": "cf68cf9b-5fee-4785-b8e5-3c72f6ea32bc",
   "triggerCount": 0,
   "nodes": [
     {
@@ -95,7 +95,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        784,
+        800,
         0
       ],
       "id": "35378a3b-044d-428b-893c-6cb2a4977d95",
@@ -116,11 +116,46 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1008,
+        1120,
         0
       ],
       "id": "a0aa8dda-3c19-44e0-9c7b-04688c632a32",
       "name": "Cross-Reference Products & Calculate Material Requirements"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 316138676,
+          "mode": "list",
+          "cachedResultName": "Warehouse Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=316138676"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        0
+      ],
+      "id": "ed2ac05c-1561-4612-a6ff-438c1678f5b1",
+      "name": "Fetch Current Warehouse Inventory",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "The Current Inventory only needs to be Fetched Once"
     }
   ],
   "connections": {
@@ -162,6 +197,17 @@
         [
           {
             "node": "Cross-Reference Products & Calculate Material Requirements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cross-Reference Products & Calculate Material Requirements": {
+      "main": [
+        [
+          {
+            "node": "Fetch Current Warehouse Inventory",
             "type": "main",
             "index": 0
           }
