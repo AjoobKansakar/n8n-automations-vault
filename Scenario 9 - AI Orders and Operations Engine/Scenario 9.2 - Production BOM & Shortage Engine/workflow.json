@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-23T11:34:00.934Z",
+  "updatedAt": "2026-12-24T18:00:58.050Z",
   "isArchived": false,
-  "versionId": "4ea87d68-66ba-47cd-9acb-2fefb1a61ef8",
+  "versionId": "746c4ef1-5e12-45ad-b518-f97df5084e30",
   "triggerCount": 0,
   "nodes": [
     {
@@ -49,7 +49,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        288,
+        272,
         0
       ],
       "id": "bba0b641-8737-4af9-b294-18787a94e62d",
@@ -108,6 +108,19 @@
         }
       },
       "notes": "Master BOM Recipe sheet is a static recipe book, so it only needs to be executed once to FETCH all the Recipe Data"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get ordered products and the recipe rows\nconst orders = $('Parse Ordered Finished Goods').all().map(i => i.json);\nconst recipes = $input.all().map(i => i.json);\n\n// 2. Generate a unique Work Order Number for the factory department\nconst woNumber = \"WO-\" + Math.floor(1000 + Math.random() * 9000);\n\nconst explodedRequirements = [];\n\n// 3. For each ordered finished product, calculate raw materials needed\nfor (const order of orders) {\n  const matchedComponents = recipes.filter(r => r['Finished Item Code'] === order.finished_item_code);\n\n  for (const comp of matchedComponents) {\n    const qtyPerUnit = Number(comp['Qty Per Unit']) || 0;\n    const totalRequired = Number((qtyPerUnit * order.order_quantity).toFixed(2));\n\n    explodedRequirements.push({\n      wo_number: woNumber,\n      so_number: order.so_number,\n      customer_name: order.customer_name,\n      due_date: order.due_date,\n      finished_item_code: order.finished_item_code,\n      order_quantity: order.order_quantity,\n      component_code: comp['Component Code'],\n      component_name: comp['Component Name'],\n      component_type: comp['Component Type'],\n      unit_of_measure: comp['Unit of Measure'],\n      qty_per_unit: qtyPerUnit,\n      total_material_required: totalRequired\n    });\n  }\n}\n\n// 4. Output the raw material line requirements\nreturn explodedRequirements.map(item => ({ json: item }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1008,
+        0
+      ],
+      "id": "a0aa8dda-3c19-44e0-9c7b-04688c632a32",
+      "name": "Cross-Reference Products & Calculate Material Requirements"
     }
   ],
   "connections": {
@@ -138,6 +151,17 @@
         [
           {
             "node": "Fetch Mater BOM Recipes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Mater BOM Recipes": {
+      "main": [
+        [
+          {
+            "node": "Cross-Reference Products & Calculate Material Requirements",
             "type": "main",
             "index": 0
           }
