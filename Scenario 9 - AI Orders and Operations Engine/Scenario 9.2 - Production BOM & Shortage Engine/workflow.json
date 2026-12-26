@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-26T18:00:38.433Z",
+  "updatedAt": "2026-12-26T18:32:09.643Z",
   "isArchived": false,
-  "versionId": "4cdc7e02-8f9e-4b65-a083-e94e40598562",
+  "versionId": "89c0b061-ea2b-4f1d-a438-e89a648201e6",
   "triggerCount": 0,
   "nodes": [
     {
@@ -169,6 +169,39 @@
       ],
       "id": "aa07a8d2-723c-41f9-92ad-a18981f51480",
       "name": "Audit Inventory, Calculate Shortages & Restock"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc89d3ee-e87a-4dcc-95d6-2f80056b09e1",
+              "leftValue": "={{ $json.needs_purchasing }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1968,
+        0
+      ],
+      "id": "ae424deb-b19f-481b-9dfc-6eae650f0849",
+      "name": "Does Item Needs Restock?"
     }
   ],
   "connections": {
@@ -232,6 +265,17 @@
         [
           {
             "node": "Audit Inventory, Calculate Shortages & Restock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Inventory, Calculate Shortages & Restock": {
+      "main": [
+        [
+          {
+            "node": "Does Item Needs Restock?",
             "type": "main",
             "index": 0
           }
