@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-28T18:04:49.120Z",
+  "updatedAt": "2026-12-28T18:13:10.634Z",
   "isArchived": false,
-  "versionId": "37cb5a27-2bce-4e76-b6b9-66b7afea4ad2",
+  "versionId": "0c98d2ac-c366-4b21-9ab4-a20a214b3819",
   "triggerCount": 0,
   "nodes": [
     {
@@ -216,6 +216,169 @@
       ],
       "id": "f18ce2bf-ac95-4904-ab45-7aeada51b1d5",
       "name": "Generate Supplier Purchase Orders (SPOs)"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI",
+          "mode": "list",
+          "cachedResultName": "Scenario 9 | AI Orders and Operations (Pexus Tech)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2090496948,
+          "mode": "list",
+          "cachedResultName": "Supplier POs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10wFrA-DMn8w_JAP3mExJSVDgWDMQLR8xjf5tBuMLiuI/edit#gid=2090496948"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "SPO Number",
+              "displayName": "SPO Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SO Reference",
+              "displayName": "SO Reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "WO Reference",
+              "displayName": "WO Reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Supplier",
+              "displayName": "Supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Component Code",
+              "displayName": "Component Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Component Name",
+              "displayName": "Component Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Unit Price",
+              "displayName": "Unit Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Cost",
+              "displayName": "Total Cost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2528,
+        -192
+      ],
+      "id": "12b70660-faa3-46c3-acef-b79c5024e28e",
+      "name": "Save Pending SPOs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPSvBi1ORKV0OQDn",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "connections": {
@@ -301,6 +464,17 @@
         [
           {
             "node": "Generate Supplier Purchase Orders (SPOs)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Supplier Purchase Orders (SPOs)": {
+      "main": [
+        [
+          {
+            "node": "Save Pending SPOs",
             "type": "main",
             "index": 0
           }
