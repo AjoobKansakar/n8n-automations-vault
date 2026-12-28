@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-26T18:32:09.643Z",
+  "updatedAt": "2026-12-28T18:04:49.120Z",
   "isArchived": false,
-  "versionId": "89c0b061-ea2b-4f1d-a438-e89a648201e6",
+  "versionId": "37cb5a27-2bce-4e76-b6b9-66b7afea4ad2",
   "triggerCount": 0,
   "nodes": [
     {
@@ -202,6 +202,20 @@
       ],
       "id": "ae424deb-b19f-481b-9dfc-6eae650f0849",
       "name": "Does Item Needs Restock?"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// 1. Generate an official Supplier Purchase Order ID (e.g., SPO-5421)\nconst spoNumber = \"SPO-\" + Math.floor(1000 + Math.random() * 9000);\n\n// 2. Format columns matching your Google Sheet headers EXACTLY\nreturn {\n  json: {\n    \"SPO Number\": spoNumber,\n    \"SO Reference\": $json.so_number,\n    \"WO Reference\": $json.wo_number,\n    \"Supplier\": $json.supplier,\n    \"Component Code\": $json.component_code,\n    \"Component Name\": $json.component_name,\n    \"Quantity\": $json.recommended_reorder_qty,\n    \"Unit\": $json.unit_of_measure,\n    \"Unit Price\": $json.reorder_unit_price,\n    \"Total Cost\": $json.reorder_total_cost,\n    \"Status\": \"Pending Purchasing Approval\",\n    \"Created At\": $now.setZone('Asia/Kathmandu').toISO()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2272,
+        -192
+      ],
+      "id": "f18ce2bf-ac95-4904-ab45-7aeada51b1d5",
+      "name": "Generate Supplier Purchase Orders (SPOs)"
     }
   ],
   "connections": {
@@ -276,6 +290,17 @@
         [
           {
             "node": "Does Item Needs Restock?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Does Item Needs Restock?": {
+      "main": [
+        [
+          {
+            "node": "Generate Supplier Purchase Orders (SPOs)",
             "type": "main",
             "index": 0
           }
