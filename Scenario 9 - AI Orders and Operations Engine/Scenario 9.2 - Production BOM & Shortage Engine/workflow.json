@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-28T18:13:10.634Z",
+  "updatedAt": "2026-12-28T18:59:10.032Z",
   "isArchived": false,
-  "versionId": "0c98d2ac-c366-4b21-9ab4-a20a214b3819",
+  "versionId": "4d501847-0db5-4329-9667-fb1b31b44d29",
   "triggerCount": 0,
   "nodes": [
     {
@@ -206,7 +206,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "// 1. Generate an official Supplier Purchase Order ID (e.g., SPO-5421)\nconst spoNumber = \"SPO-\" + Math.floor(1000 + Math.random() * 9000);\n\n// 2. Format columns matching your Google Sheet headers EXACTLY\nreturn {\n  json: {\n    \"SPO Number\": spoNumber,\n    \"SO Reference\": $json.so_number,\n    \"WO Reference\": $json.wo_number,\n    \"Supplier\": $json.supplier,\n    \"Component Code\": $json.component_code,\n    \"Component Name\": $json.component_name,\n    \"Quantity\": $json.recommended_reorder_qty,\n    \"Unit\": $json.unit_of_measure,\n    \"Unit Price\": $json.reorder_unit_price,\n    \"Total Cost\": $json.reorder_total_cost,\n    \"Status\": \"Pending Purchasing Approval\",\n    \"Created At\": $now.setZone('Asia/Kathmandu').toISO()\n  }\n};"
+        "jsCode": "// 1. Generate an official Supplier Purchase Order ID (e.g., SPO-5421)\nconst spoNumber = \"SPO-\" + Math.floor(1000 + Math.random() * 9000);\n\n// 2. Format columns matching your Google Sheet headers EXACTLY\nreturn {\n  json: {\n    \"SPO Number\": spoNumber,\n    \"SO Reference\": $json.so_number,\n    \"WO Reference\": $json.wo_number,\n    \"Supplier\": $json.supplier,\n    \"Component Code\": $json.component_code,\n    \"Component Name\": $json.component_name,\n    \"Quantity\": $json.recommended_reorder_qty,\n    \"Unit\": $json.unit_of_measure,\n    \"Unit Price\": $json.reorder_unit_price,\n    \"Total Cost\": $json.reorder_total_cost,\n    \"Status\": \"Pending Purchasing Approval\",\n    \"Created At\": $now.setZone('Asia/Kathmandu').toFormat('yyyy-MM-dd hh:mm:ss a')\n  }\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -485,7 +485,11 @@
   "nodeGroups": [],
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kathmandu",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
   "staticData": null,
   "pinData": {},
