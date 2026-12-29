@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-28T18:59:10.032Z",
+  "updatedAt": "2026-12-29T18:02:32.960Z",
   "isArchived": false,
-  "versionId": "4d501847-0db5-4329-9667-fb1b31b44d29",
+  "versionId": "b15e2711-55f5-4313-9c29-8fbd6be293bd",
   "triggerCount": 0,
   "nodes": [
     {
@@ -379,6 +379,35 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0D0TC8QJG4",
+          "mode": "id"
+        },
+        "text": "=━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📦 *NEW SUPPLIER PURCHASE ORDER DRAFTED (SHORTAGE ITEMS RESTOCK)*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• *SPO Number:* `{{ $json['SPO Number'] }}`\n• *Supplier:* *{{ $json['Supplier'] }}*\n• *Component:* *{{ $json['Component Name'] }}* (`{{ $json['Component Code'] }}`)\n• *Order Quantity:* *{{ $json['Quantity'] }} {{ $json['Unit'] }}*\n• *Unit Price:* ${{ $json['Unit Price'] }} / {{ $json['Unit'] }}\n• *Total PO Cost:* *${{ $json['Total Cost'] }}*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🔗 *Traceability:*\n• Linked Sales Order: `{{ $json['SO Reference'] }}`\n• Linked Work Order: `{{ $json['WO Reference'] }}`\n• Status: 🟡 *{{ $json['Status'] }}*\n\n⚠️ *Action Required:* Review supplier lead time and pricing. Obtain purchasing sign-off before releasing Purchase Orders(POs) to vendor.\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2752,
+        -192
+      ],
+      "id": "6e7a01e5-e868-457f-b563-01352500f789",
+      "name": "Alert Purchasing of Pending SPOs",
+      "webhookId": "e0fa4b2a-3d68-4fd8-ae51-884de35911ef",
+      "credentials": {
+        "slackApi": {
+          "id": "gCQTuRSD4FwFEonL",
+          "name": "Slack account"
+        }
+      }
     }
   ],
   "connections": {
@@ -475,6 +504,17 @@
         [
           {
             "node": "Save Pending SPOs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Pending SPOs": {
+      "main": [
+        [
+          {
+            "node": "Alert Purchasing of Pending SPOs",
             "type": "main",
             "index": 0
           }
