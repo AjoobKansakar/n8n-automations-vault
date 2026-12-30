@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-30T18:00:47.652Z",
+  "updatedAt": "2026-12-30T20:09:36.193Z",
   "isArchived": false,
-  "versionId": "e24e4507-efe1-4540-afce-6730e5e5ffd7",
+  "versionId": "ecbcff75-ee33-484d-b082-1af5a8cf15aa",
   "triggerCount": 0,
   "nodes": [
     {
@@ -408,6 +408,19 @@
           "name": "Slack account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const inStockItems = $input.all().map(i => i.json);\n\n// Get the original ordered quantities\nconst finishedGoods = $('Parse Ordered Finished Goods').all().map(i => i.json);\n\n// Group in-stock items by Finished Product\nconst workOrderGroups = {};\n\nfor (const item of inStockItems) {\n  const finishedCode = item.finished_item_code;\n\n  if (!workOrderGroups[finishedCode]) {\n    // Generate a unique Work Order ID for product batches\n    const woNumber = \"WO-\" + Math.floor(1000 + Math.random() * 9000);\n    \n    // Find matching order quantity and due date\n    const fg = finishedGoods.find(f => f.finished_item_code === finishedCode) || {};\n    const batchQty = fg.order_quantity || 0;\n    const dueDate = fg.due_date || item.due_date || 'N/A';\n\n    workOrderGroups[finishedCode] = {\n      wo_number: woNumber,\n      so_number: item.so_number,\n      customer_name: item.customer_name,\n      finished_item: finishedCode,\n      batch_quantity: batchQty,\n      due_date: dueDate,\n      production_status: \"Allocated - Ready for Staging\",\n      allocated_components: [],\n      created_at: $now.setZone('Asia/Kathmandu').toFormat('yyyy-MM-dd hh:mm:ss a')\n    };\n  }\n\n  // Add the ingredient to batch's allocation list\n  workOrderGroups[finishedCode].allocated_components.push(\n    `${item.batch_required_qty} ${item.unit_of_measure} ${item.component_name}`\n  );\n}\n\n// Format/Update columns matching your \"Work Orders\" Google Sheet\nreturn Object.values(workOrderGroups).map(group => ({\n  json: {\n    \"WO Number\": group.wo_number,\n    \"SO Reference\": group.so_number,\n    \"Customer Name\": group.customer_name,\n    \"Finished Item\": group.finished_item,\n    \"Batch Quantity\": group.batch_quantity,\n    \"Due Date\": group.due_date,\n    \"Production Status\": group.production_status,\n    \"Allocated Ingredients Summary\": group.allocated_components.join(', '),\n    \"Created At\": group.created_at\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2176,
+        144
+      ],
+      "id": "7140ed81-b137-4d0c-8b67-0baafcddb833",
+      "name": "Assemble Production Work Orders"
     }
   ],
   "connections": {
@@ -496,6 +509,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Assemble Production Work Orders",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -519,6 +539,11 @@
             "index": 0
           }
         ]
+      ]
+    },
+    "Alert Purchasing of Pending SPOs": {
+      "main": [
+        []
       ]
     }
   },
