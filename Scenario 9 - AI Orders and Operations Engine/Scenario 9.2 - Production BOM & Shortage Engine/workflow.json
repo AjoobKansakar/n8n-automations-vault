@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2026-12-29T18:02:32.960Z",
+  "updatedAt": "2026-12-30T18:00:47.652Z",
   "isArchived": false,
-  "versionId": "b15e2711-55f5-4313-9c29-8fbd6be293bd",
+  "versionId": "e24e4507-efe1-4540-afce-6730e5e5ffd7",
   "triggerCount": 0,
   "nodes": [
     {
@@ -116,7 +116,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1120,
+        1072,
         0
       ],
       "id": "a0aa8dda-3c19-44e0-9c7b-04688c632a32",
@@ -143,7 +143,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1424,
+        1360,
         0
       ],
       "id": "ed2ac05c-1561-4612-a6ff-438c1678f5b1",
@@ -164,7 +164,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1712,
+        1664,
         0
       ],
       "id": "aa07a8d2-723c-41f9-92ad-a18981f51480",
@@ -197,7 +197,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1968,
+        1936,
         0
       ],
       "id": "ae424deb-b19f-481b-9dfc-6eae650f0849",
@@ -211,7 +211,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2272,
+        2176,
         -192
       ],
       "id": "f18ce2bf-ac95-4904-ab45-7aeada51b1d5",
@@ -368,7 +368,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        2528,
+        2448,
         -192
       ],
       "id": "12b70660-faa3-46c3-acef-b79c5024e28e",
@@ -396,7 +396,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.7,
       "position": [
-        2752,
+        2704,
         -192
       ],
       "id": "6e7a01e5-e868-457f-b563-01352500f789",
