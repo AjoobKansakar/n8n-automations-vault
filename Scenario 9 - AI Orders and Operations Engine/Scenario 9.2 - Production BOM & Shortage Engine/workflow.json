@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-21T18:59:19.100Z",
-  "updatedAt": "2027-01-01T17:21:33.252Z",
+  "updatedAt": "2027-01-01T18:10:20.702Z",
   "isArchived": false,
-  "versionId": "3c27f530-f3c7-483a-80de-66969223514e",
+  "versionId": "d50ab921-3532-4e4c-94bc-8149ff9eec03",
   "triggerCount": 0,
   "nodes": [
     {
@@ -554,6 +554,35 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0D2CCMAKFA",
+          "mode": "id"
+        },
+        "text": "=━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ \n🏭 *NEW PRODUCTION WORK ORDER !!! (READY FOR BLENDING)* \n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ \n*Work Order:* `{{ $json['WO Number'] }}`\n*Linked Sales Order:* `{{ $json['SO Reference'] }}` \n*Target Customer:* *{{ $json['Customer Name'] }}* \n*Finished Product:* *{{ $json['Finished Item'] }}* \n*Batch Size:* *{{ $json['Batch Quantity'] }} units* \n*Shipment Due Date:* 📅 {{ $json['Due Date'] }} \n*Production Status:* 🟢 *{{ $json['Production Status'] }}* \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ \n\n⚖️ *In-Stock Allocated Ingredients to Weigh:* {{ $json['Allocated Ingredients Summary'] }}  \n📋 *Action Required:* Print batch mixing sheet and stage listed materials at Blending Station #1.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2672,
+        176
+      ],
+      "id": "2c280059-189b-4dde-baef-da530e410403",
+      "name": "Alert Warehouse for Batch Production",
+      "webhookId": "373ceec5-8492-4384-84a7-65f6e0b802ef",
+      "credentials": {
+        "slackApi": {
+          "id": "gCQTuRSD4FwFEonL",
+          "name": "Slack account"
+        }
+      }
     }
   ],
   "connections": {
@@ -684,6 +713,17 @@
         [
           {
             "node": "Save Work Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Work Orders": {
+      "main": [
+        [
+          {
+            "node": "Alert Warehouse for Batch Production",
             "type": "main",
             "index": 0
           }
